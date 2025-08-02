@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from sqlalchemy import asc, desc
 from . import models, schemas
 from typing import Optional, List
 
@@ -18,10 +19,13 @@ def get_products(
         min_price: Optional[float] = None,
         max_price: Optional[float] = None,
         category_id: Optional[int] = None,
-        supplier_id: Optional[int] = None
+        supplier_id: Optional[int] = None,
+        sort_by: Optional[str] = None,
+        sort_order: str = "asc" #"asc" or "desc"
     ) -> List[models.Product]:
     query = db.query(models.Product)
 
+    #filtering
     if name:
         query = query.filter(models.Product.name.ilike(f"%{name}%"))
     if min_price is not None:
@@ -32,6 +36,17 @@ def get_products(
         query = query.filter(models.Product.category_id == category_id)
     if supplier_id is not None:
         query = query.filter(models.Product.supplier_id == supplier_id)
+
+    #sorting #allowing specific fields to prevent sql injection :)
+    allowed_sort_fields = {
+        "name": models.Product.name,
+        "price": models.Product.price,
+        "id": models.Product.id
+    }
+
+    if sort_by in allowed_sort_fields:
+        column = allowed_sort_fields[sort_by]
+        query = query.order_by(asc(column) if sort_order.lower() == "asc" else desc(column))
 
     return query.offset(skip).limit(limit).all()
 
