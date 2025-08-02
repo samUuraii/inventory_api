@@ -1,3 +1,4 @@
 *
-!/inventory_api/
+!inventory_api/
+!inventory_api/** */
 !.gitignore
