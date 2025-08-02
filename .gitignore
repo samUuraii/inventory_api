@@ -1,4 +1,23 @@
-*
-!inventory_api/
-!inventory_api/** */
-!.gitignore
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+
+# SQLite database
+*.sqlite3
+*.db
+
+# VSCode settings
+.vscode/
+
+# MacOS files
+.DS_Store
